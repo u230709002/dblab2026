@@ -1,0 +1,15 @@
+SELECT * FROM test.Proteins;
+
+explain select * from proteins where pid like "5HT%";
+
+create index idx1 on proteins(pid);
+alter table proteins drop index idx1;
+
+create unique index idx2 on proteins(accession);
+
+create unique index idx3 on proteins(accession, pid);
+drop index idx3 on proteins;
+
+alter table proteins add constraint acc_pk primary key (accession);
+
+show index from proteins;
